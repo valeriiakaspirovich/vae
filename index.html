@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAE — Valériia @Kaspirovich · Tate-gumi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<style>/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek-ext */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek-ext */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek-ext */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek-ext */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* latin-ext */
+
+/* latin */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* latin-ext */
+
+/* latin */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* latin-ext */
+
+/* latin */
+
+
+  .comp-square{ border:2px solid var(--ink); display:inline-flex; flex-direction:column; align-items:stretch; margin-bottom:16px; }
+  .comp-square .sq-num{ font-family:var(--display); font-size:64px; line-height:0.88; letter-spacing:-0.02em; color:var(--ink); padding:12px 16px 14px; text-transform:uppercase; }
+  .comp-square .sq-num em{ font-style:normal; color:var(--ink); }
+  .comp-square .sq-label{ font-family:var(--mono); font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--paper); background:var(--ink); padding:7px 14px; border-top:2px solid var(--ink); text-align:center; }
+</style>
+<style>
+  @font-face {
+    font-family: 'Stretch';
+    src: url('images/stretch.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  :root{
+    --paper:    #F5F2EC;
+    --paper-2:  #EDEAE2;
+    --paper-3:  #E4E1D8;
+    --halftone: #CDCAC2;
+    --ink:      #111111;
+    --ink-2:    #2A2A2A;
+    --ink-3:    #888880;
+    --ink-4:    #AAAA9F;
+    --rule:     #CDCAC2;
+    --rule-2:   #DEDAD2;
+    --indigo:   #E8F000;
+    --indigo-2: #C8D000;
+    --ok:       oklch(0.50 0.12 150);
+    --warn:     oklch(0.58 0.13 70);
+
+    --display: 'Stretch', 'Impact', sans-serif;
+    --mincho: 'Barlow', sans-serif;
+    --grot: 'Barlow', sans-serif;
+    --mono: 'Barlow', monospace;
+    --sans: 'Barlow', sans-serif;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap');
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a{color:inherit; text-decoration:none}
+  ::selection{ background: var(--ink); color: var(--paper) }
+
+  .tate{
+    position: fixed; top:0; bottom:0; left:0;
+    width: 56px;
+    border-right: 1px solid var(--ink);
+    background: var(--paper);
+    z-index: 50;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 18px 0 18px 0;
+  }
+  .tate .seal{
+    width: 36px; height: 36px;
+    margin: 0 auto;
+    background: var(--ink);
+    color: var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family: 'Stretch', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .tate .vlabel{
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: 'Barlow', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0 auto;
+    line-height: 1;
+    padding: 4px 0;
+  }
+  .tate .vlabel.muted{ color: var(--ink-3); letter-spacing: 0.3em }
+  .tate .vlabel b{ color: var(--ink); font-weight: 700 }
+  .tate .vlabel.indigo{ color: var(--ink-3) }
+  .tate .rule-v{
+    width: 1px; height: 28px; background: var(--ink); margin: 0 auto;
+  }
+
+  .shell{
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    margin-left: 56px;
+    min-height: 100vh;
+  }
+
+  aside.sidebar{
+    position: sticky; top:0; align-self: start;
+    height: 100vh;
+    padding: 28px 26px 24px 30px;
+    border-right: 1px solid var(--ink);
+    background: var(--paper);
+    display: flex; flex-direction: column;
+  }
+
+  .masthead{
+    border: 1px solid var(--ink);
+    margin-bottom: 18px;
+  }
+  .masthead .top{
+    display:flex; justify-content: space-between;
+    padding: 7px 10px;
+    background: var(--ink); color: var(--paper);
+    font-family: 'Barlow', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .masthead .top b{ color: var(--paper); font-weight: 700 }
+  .masthead .body{
+    padding: 14px 14px 16px;
+  }
+  .masthead .title{
+    font-family: 'Stretch', sans-serif;
+    font-size: 52px;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .masthead .title .v{
+    display: inline-block;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 0 6px 2px;
+    margin-right: 3px;
+  }
+  .masthead .title .a{
+    display: inline-block;
+    color: var(--ink);
+    background: var(--indigo);
+    padding: 0 6px 2px;
+  }
+  .masthead .title .e{
+    display: inline-block;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 0 6px 2px;
+  }
+  .masthead .sub{
+    margin-top: 10px;
+    font-family: 'Barlow', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--ink-3);
+    letter-spacing: -0.01em;
+  }
+  .masthead .sub::before{ content:"« "; color: var(--ink-4); }
+  .masthead .sub::after{ content:" »"; color: var(--ink-4); }
+
+  .candidate{ margin-bottom: 16px; }
+  .candidate .name{
+    font-family: 'Stretch', sans-serif;
+    font-size: 34px;
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .candidate .name em{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--ink-3);
+    text-transform: none;
+    font-size: 0.6em;
+    display: inline-block;
+    line-height: 0.9;
+  }
+  .candidate .role{
+    margin-top: 8px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .id-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--ink);
+    margin-bottom: 18px;
+    background: var(--ink);
+    gap: 1px;
+  }
+  .id-grid > div{
+    background: var(--paper);
+    padding: 9px 10px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .id-grid .k{ color: var(--ink-3); margin-bottom: 3px }
+  .id-grid .v{ color: var(--ink); font-weight: 700 }
+
+  nav.toc{
+    margin-top: 6px;
+    flex: 1;
+    overflow-y: auto;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  nav.toc ol{ list-style: none; margin: 0; padding: 0 }
+  nav.toc li + li a{ border-top: 1px solid var(--rule-2) }
+  nav.toc a{
+    display: grid;
+    grid-template-columns: 38px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 4px;
+    transition: padding .15s ease, background .15s ease;
+  }
+  nav.toc a .num{
+    font-family: 'Stretch', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+    line-height: 1;
+  }
+  nav.toc a .lbl{
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.18;
+  }
+  nav.toc a .sub{
+    display: block;
+    font-family: 'Barlow', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+  nav.toc a .mark{
+    font-family: 'Barlow', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+  }
+  nav.toc a:hover{ padding-left: 8px }
+  nav.toc a:hover .lbl{ color: var(--ink) }
+  nav.toc a.active{
+    background: var(--indigo);
+    margin-right: -10px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  nav.toc a.active .num,
+  nav.toc a.active .lbl,
+  nav.toc a.active .sub,
+  nav.toc a.active .mark{ color: var(--ink) }
+
+  .sidebar-foot{
+    padding-top: 14px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .sidebar-foot b{ color: var(--ink); font-weight: 700 }
+  .sidebar-foot .meta-row{ display:flex; justify-content: space-between; margin-top: 6px }
+
+  main{ padding: 0; max-width: none }
+
+  .docbar{
+    position: sticky; top: 0; z-index: 5;
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: 18px;
+    align-items: center;
+    padding: 12px 76px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Barlow', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .docbar b{ color: var(--paper); font-weight: 700 }
+  .docbar .chip{
+    padding: 4px 10px;
+    border: 1px solid color-mix(in oklab, var(--paper) 38%, transparent);
+  }
+  .docbar .chip.ok::before{
+    content:""; display:inline-block; width:6px; height:6px; border-radius:50%;
+    background: var(--ok); margin-right:8px; transform:translateY(-1px);
+  }
+  .docbar .chip.indigo{
+    background: var(--indigo); border-color: var(--ink-3); color: var(--ink);
+  }
+
+  .frames.bleed{
+    display: block;
+    margin-left: 0;
+    margin-right: 0;
+    width: 80%;
+    max-width: none;
+  }
+  .frames.bleed > .frame{ margin-bottom: 16px; }
+  .frames.bleed > .frame:last-child{ margin-bottom: 0; }
+
+  section.block{
+    position: relative;
+    padding: 64px 76px 80px 76px;
+    border-bottom: 1px solid var(--ink);
+    scroll-margin-top: 8px;
+  }
+
+  .chapter{
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 28px;
+    align-items: stretch;
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+    border-bottom: 2px solid var(--ink);
+    position: relative;
+  }
+  .chapter .ch-num{
+    border: 2px solid var(--ink);
+    display: flex; flex-direction: column; align-items: stretch;
+  }
+  .chapter .ch-num .nn{
+    flex: 1;
+    display: flex; align-items:center; justify-content:center;
+    font-family: 'Stretch', sans-serif;
+    font-size: 88px;
+    line-height: 0.85;
+    color: var(--ink);
+    padding-top: 6px;
+  }
+  .chapter .ch-num .of{
+    border-top: 2px solid var(--ink);
+    background: var(--ink); color: var(--paper);
+    text-align: center;
+    padding: 6px 0;
+    font-family: 'Barlow', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .chapter .ch-meta{
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .chapter .ch-top{
+    display: flex; flex-wrap: wrap; gap: 8px 22px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .chapter .ch-top b{ color: var(--ink); font-weight: 700 }
+  .chapter .ch-jp{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--ink-3);
+    line-height: 1;
+  }
+  .chapter .ch-jp::before{
+    content: "—  ";
+    color: var(--ink-4);
+    font-style: normal;
+    margin-right: 2px;
+  }
+
+  .eyebrow{
+    font-family: 'Barlow', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content: ""; display: inline-block;
+    width: 28px; height: 1px;
+    background: var(--ink-3);
+    vertical-align: middle; margin-right: 10px; transform: translateY(-2px);
+  }
+
+  /* ===== POSTER-STYLE INFOS HEADER ===== */
+  .poster{ text-align:left; padding:30px 0 10px; }
+  .poster .pcred{ font-family:'Barlow',sans-serif; font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--ink-3); margin-bottom:28px; }
+  .poster .ptitle{ font-family:'Stretch',sans-serif; font-size:clamp(44px,5vw,82px); line-height:0.9; text-transform:uppercase; letter-spacing:0.02em; color:var(--ink); }
+  .poster .psub{ font-family:'Barlow',sans-serif; font-style:italic; font-size:17px; color:var(--ink-3); margin-top:14px; }
+  .poster .prule{ width:60px; height:1px; background:var(--ink); margin:36px 0; }
+  .poster .credits{ display:flex; justify-content:flex-start; gap:0; flex-wrap:wrap; }
+  .poster .credits > div{ padding:0 40px; border-left:1px solid var(--paper-3); text-align:left; }
+  .poster .credits > div:first-child{ border-left:0; padding-left:0; }
+  .poster .credits .ck{ font-family:'Barlow',sans-serif; font-size:9.5px; letter-spacing:0.24em; text-transform:uppercase; color:var(--ink-3); margin-bottom:8px; }
+  .poster .credits .cv{ font-family:'Barlow',sans-serif; font-size:16px; font-weight:600; letter-spacing:0.02em; color:var(--ink); }
+  .poster .credits .cv small{ display:block; font-weight:400; font-size:11px; color:var(--ink-3); margin-top:4px; letter-spacing:0.1em; }
+
+  /* V1 hero infos classes */
+  #infos .pcred{ font-family:'Barlow',sans-serif; font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--ink-3); }
+  #infos .ck{ font-family:'Barlow',sans-serif; font-size:9.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink-3); margin-bottom:6px; }
+  #infos .cv{ font-family:'Barlow',sans-serif; font-size:15px; font-weight:600; letter-spacing:0.02em; color:var(--ink); }
+  #infos .ptitle{ font-family:'Stretch',sans-serif; font-size:clamp(44px,5.5vw,90px); line-height:0.9; text-transform:uppercase; letter-spacing:0.02em; color:var(--ink); }
+
+
+
+  h1.mega{
+    font-family: 'Stretch', sans-serif;
+    font-size: clamp(72px, 9vw, 152px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: 0 0 14px 0;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  h1.mega em{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--ink-3);
+    text-transform: none;
+    font-size: 0.42em;
+    display: inline-block;
+    line-height: 0.92;
+    margin-top: -1.4em;
+  }
+  h2.big{
+    font-family: 'Stretch', sans-serif;
+    font-size: clamp(36px, 4vw, 64px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  h2.big em{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--ink-3);
+    text-transform: none;
+    font-size: 0.55em;
+  }
+
+  .lede{
+    font-size: 19px;
+    line-height: 1.5;
+    max-width: 60ch;
+    margin: 32px 0 0 0;
+    color: var(--ink-2);
+  }
+  .lede em{
+    font-style: italic;
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 1.04em;
+  }
+
+  p{ margin: 0 0 14px 0; max-width: 64ch; color: var(--ink-2) }
+
+  .spec{
+    margin-top: 44px;
+    border: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background: var(--ink);
+    gap: 1px;
+  }
+  .spec > div{
+    background: var(--paper);
+    padding: 22px 24px 24px;
+  }
+  .spec .k{
+    font-family: 'Barlow', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+  .spec .v{
+    font-family: 'Stretch', sans-serif;
+    font-size: 24px;
+    line-height: 1.0;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .spec .v em{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--ink-3);
+    text-transform: none;
+    font-size: 0.75em;
+  }
+  .spec .v em.lead{ margin-right: 6px; }
+  .spec .v small{
+    display: block;
+    font-family: 'Barlow', sans-serif;
+    font-size: 10px; font-weight: 400;
+    letter-spacing: 0.16em; color: var(--ink-3);
+    margin-top: 8px; text-transform: uppercase;
+  }
+
+  .pull{
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    gap: 1px;
+  }
+  .pull > div{ background: var(--paper); padding: 32px 36px }
+  .pull .q{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(22px, 2.8vw, 36px);
+    line-height: 1.2;
+    color: var(--ink-2);
+  }
+  .pull .q::before{ content:"“"; color: var(--ink-4); margin-right: 4px }
+  .pull .q::after{  content:"”"; color: var(--ink-4); margin-left: 4px }
+  .pull .cite{
+    align-self: end;
+    font-family: 'Barlow', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .pull .cite b{ color: var(--ink); font-weight: 700 }
+
+  .projects{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 36px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    gap: 1px;
+  }
+  .projects.row-2{ margin-top: 1px }
+  .project{
+    background: var(--paper);
+    padding: 26px 28px 28px;
+    position: relative;
+  }
+  .project .p-top{
+    display: flex; justify-content: space-between;
+    font-family: 'Barlow', sans-serif; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-3);
+    padding-bottom: 12px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .project h3{
+    font-family: 'Stretch', sans-serif;
+    font-size: 44px; line-height: 0.9;
+    letter-spacing: 0.02em; text-transform: uppercase;
+    margin: 0 0 6px 0;
+  }
+  .project h3 em{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic; font-weight: 500;
+    color: var(--ink-3); text-transform: none;
+    font-size: 0.65em;
+  }
+  .project .p-role{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic; font-weight: 500;
+    color: var(--ink-3); font-size: 17px; margin-bottom: 14px;
+  }
+  .project p{ font-size: 14.5px; max-width: none; color: var(--ink-2) }
+  .project .tags{
+    display: flex; flex-wrap: wrap; gap: 0;
+    margin-top: 18px;
+    border: 1px solid var(--rule);
+    border-right: none; border-bottom: none;
+  }
+  .project .tag{
+    font-family: 'Barlow', sans-serif; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-2);
+    padding: 7px 11px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    flex: 1 1 auto; text-align: center;
+  }
+
+  .bloc-slate{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 44px 44px;
+    margin-bottom: 2px;
+  }
+  .bloc-slate .bs-num{
+    font-family: 'Stretch', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+  }
+  .bloc-slate h2{
+    font-family: 'Stretch', sans-serif;
+    font-size: clamp(52px, 6vw, 96px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--paper);
+    margin: 0;
+  }
+  .bloc-slate h2 em{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic; font-weight: 500;
+    color: var(--ink-3); text-transform: none;
+    font-size: 0.5em; display: block; margin-top: 6px;
+  }
+
+  /* comp blocks */
+  .comp{
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 36px;
+    margin-bottom: 48px;
+  }
+  .comp-main{ min-width: 0; }
+  .comp-code{ position: relative }
+  .comp-square{ border:2px solid var(--ink); display:inline-flex; flex-direction:column; align-items:stretch; margin-bottom:16px; }
+  .comp-square .sq-num{
+    font-family: 'Stretch', sans-serif;
+    font-size: 58px; line-height: 0.9;
+    letter-spacing: 0.01em;
+    color: var(--ink); padding: 12px 16px 14px;
+    text-transform: uppercase;
+  }
+  .comp-square .sq-num em{ font-style:normal; color:var(--ink); }
+  .comp-square .sq-label{
+    font-family: 'Barlow', sans-serif;
+    font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--paper);
+    background: var(--ink); padding: 7px 14px;
+    border-top: 2px solid var(--ink); text-align: center;
+  }
+
+  .comp-main h3{
+    font-family: 'Stretch', sans-serif;
+    font-size: clamp(36px, 4vw, 64px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: 0 0 20px 0;
+    color: var(--ink);
+  }
+  .comp-main h3 em{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic; font-weight: 500;
+    color: var(--ink-3); text-transform: none;
+    font-size: 0.6em; display: block; margin-top: 2px;
+  }
+
+  .prose p{ color: var(--ink-2); font-size: 15px; line-height: 1.6; max-width: 66ch; }
+  .prose strong{ font-weight: 700; color: var(--ink) }
+  .prose em{ font-style: italic; }
+
+  /* frames */
+  .frames{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .frames.bleed > *{ min-width: 0; }
+  .frame{
+    border: 1px solid var(--ink);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .frame.c-12{ aspect-ratio: unset; }
+  .fr-top{
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 10px;
+    background: var(--ink); color: var(--paper);
+    font-family: 'Barlow', sans-serif; font-size: 9.5px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .fr-top b{ color: var(--paper); font-weight: 700 }
+  .fr-top span{ color: var(--paper); }
+  .fr-top b + span, .fr-top span{ font-weight: 400 }
+  .fr-body{
+    position: relative;
+    background-image: radial-gradient(circle, color-mix(in oklab, var(--ink) 16%, transparent) 1.1px, transparent 1.3px);
+    background-size: 7px 7px;
+    display: flex; align-items: center; justify-content: center;
+    flex: 1;
+  }
+  .frame .fr-body img{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .frame.fit .fr-body img{ object-fit: contain; background: var(--paper) }
+  .frame .fr-body::before, .fr-body::after{ display:none }
+  .fr-foot{
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--ink);
+    background: var(--paper);
+    flex-shrink: 0;
+  }
+  .frame .fr-foot .cap{
+    font-family: 'Stretch', sans-serif; font-weight: normal;
+    font-size: 13px; letter-spacing: 0.02em; line-height: 1.1;
+    color: var(--ink);
+  }
+  .frame .fr-foot .meta{
+    display: flex; justify-content: space-between;
+    margin-top: 4px;
+    font-family: 'Barlow', sans-serif; font-size: 9.5px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .frame .fr-foot .meta em{
+    font-family: 'Barlow', sans-serif;
+    font-style: italic; color: var(--ink-3);
+  }
+
+  /* cv block */
+  .cv-block{
+    margin-top: 60px; padding-top: 40px;
+    border-top: 2px solid var(--ink);
+  }
+  .cv-entry{
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 6px 16px;
+    padding: 18px 12px;
+    margin: 0 -12px;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.12s;
+    cursor: default;
+    min-height: 108px;
+    align-items: start;
+  }
+  .cv-entry:hover{ background: #E8F000; }
+
+  /* page numbering */
+  .page-end{
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 76px;
+    border-top: 1px solid var(--rule);
+    font-family: 'Barlow', sans-serif; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .page-end b{ color: var(--ink); font-weight: 700; font-family: 'Stretch', sans-serif; font-size: 14px; letter-spacing: 0.04em; }
+
+  /* highlight yellow */
+  .hl{ background: var(--indigo); color: var(--ink); padding: 0 4px }
+
+  /* video/media frames */
+  .video-wrap{
+    position: relative; padding-bottom: 56.25%; height: 0;
+    overflow: hidden; border: 1px solid var(--ink);
+  }
+  .video-wrap iframe{
+    position: absolute; top:0; left:0;
+    width:100%; height:100%; border:0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ——————————— TATE-GUMI VERTICAL STRIP ——————————— -->
+<div class="tate" aria-hidden="true">
+  <div style="display:flex; flex-direction:column; gap:18px; align-items:center">
+    <div class="seal">V</div>
+    <div class="rule-v"></div>
+    <div class="vlabel"><b>VAE</b> · LIVRET 2</div>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:24px; align-items:center; flex:1; justify-content:center">
+    <div class="vlabel indigo">Concepteur technique</div>
+    <div class="vlabel muted">de l'image animée &amp; VFX</div>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:18px; align-items:center">
+    <div class="vlabel">RNCP <b>36578</b></div>
+    <div class="rule-v"></div>
+    <div class="vlabel muted"><b>2026</b></div>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- ——————————— SIDEBAR ——————————— -->
+  <aside class="sidebar">
+
+    <div class="candidate">
+      <div class="name">Valériia<br><em style="background:var(--indigo);color:var(--ink);font-style:normal;font-family:'Stretch',sans-serif;font-size:0.78em;padding:0 4px 2px;display:block;width:fit-content;max-width:100%;">Kaspirovich</em></div>
+      <div class="role">Storyboardeuse · Artiste de layout · Animatrice</div>
+    </div>
+
+
+
+    <nav class="toc" id="toc">
+      <ol>
+        <li><a href="#infos" data-target="infos"><span class="num">01</span><span class="lbl">Informations générales<span class="sub">Certification</span></span><span class="mark">—</span></a></li>
+        <li><a href="#profil" data-target="profil"><span class="num">02</span><span class="lbl">Profil candidat<span class="sub">Parcours · CV</span></span><span class="mark">—</span></a></li>
+        <li><a href="#bloc1" data-target="bloc1"><span class="num">03</span><span class="lbl">Bloc 1 — Définition<span class="sub">C1.1 → C1.3</span></span><span class="mark">—</span></a></li>
+        <li><a href="#bloc2" data-target="bloc2"><span class="num">04</span><span class="lbl">Bloc 2 — Pré-production<span class="sub">À rédiger</span></span><span class="mark">—</span></a></li>
+        <li><a href="#bloc3" data-target="bloc3"><span class="num">05</span><span class="lbl">Bloc 3 — Assets<span class="sub">À rédiger</span></span><span class="mark">—</span></a></li>
+        <li><a href="#bloc4" data-target="bloc4"><span class="num">06</span><span class="lbl">Bloc 4 — Post-prod.<span class="sub">À rédiger</span></span><span class="mark">—</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="meta-row"><span><b>Bellecour</b> · Galileo</span></div>
+      <div class="meta-row" style="margin-top:8px"><span>Livret 2 · 2025–2026</span><span><b></b></span></div>
+    </div>
+  </aside>
+
+  <!-- ——————————— MAIN ——————————— -->
+  <main>
+
+    <div class="docbar">
+      <span><b>VAE LIVRET 2</b></span>
+      <span class="chip indigo">2026</span>
+    </div>
+
+    <!-- ========== 01 INFOS ========== -->
+    <section class="block" id="infos" style="overflow:hidden; min-height:82vh; display:flex; flex-direction:column; justify-content:space-between;">
+
+      <div style="position:absolute; right:-20px; bottom:-40px; font-family:'Stretch',sans-serif; font-size:clamp(90px,13vw,200px); line-height:0.8; color:var(--paper-3); z-index:0; letter-spacing:0.01em; text-transform:uppercase; pointer-events:none; white-space:nowrap; transform:scaleY(1.08); transform-origin:bottom;">Livret 2</div>
+
+      <div style="position:relative; z-index:1;">
+        <div class="pcred">VAE 2025–2026 · Livret 2</div>
+      </div>
+
+      <div style="position:relative; z-index:1;">
+        <h1 class="ptitle" style="margin:0;">Concepteur technique<br>de l'image animée<br>& effets spéciaux</h1>
+      </div>
+
+      <div style="position:relative; z-index:1; display:flex; gap:54px; flex-wrap:wrap;">
+        <div><div class="ck">Candidate</div><div class="cv">Valériia Kaspirovich</div></div>
+        <div><div class="ck">Certification</div><div class="cv">RNCP 36578</div></div>
+        <div><div class="ck">Accompagnateur</div><div class="cv">Jonathan Lankry</div></div>
+      </div>
+
+    </section>
+
+    <!-- ========== 02 PROFIL ========== -->
+    <section class="block" id="profil">
+
+      <div class="eyebrow">CV</div>
+      <h2 class="big">Parcours<br>professionnel</h2>
+      <p class="lede">Storyboardeuse et artiste de layout depuis 2019, j'ai travaillé sur des productions 2D et 3D pour des studios en Russie, Chypre, Brésil et France — séries, longs-métrages, courts-métrages.</p>
+
+      
+
+      <!-- CV DÉTAILLÉ -->
+      <div class="cv-block" style="margin-top:60px; padding-top:40px; border-top: 2px solid var(--ink);">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 32px; align-items:start;">
+          <div>
+        <div style="margin-bottom:32px;"><span style="font-family:var(--grot); font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-3); opacity:0.9;">Expérience professionnelle</span></div>
+
+        <!-- Entry -->
+        <div class="cv-entry" onclick="window.open('https://vimeo.com/1036756406?fl=pl&fe=vl','_blank')" style="cursor:pointer; display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto;" onmouseover="this.style.background='#E8F000'" onmouseout="this.style.background=''">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">nov. 2025 — mai 2026</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">Amopix · Strasbourg, France · série «Apocalypse Mojito»</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Storyboardeuse, artiste de layout · Adobe Animate</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Storyboard et layout posing sur série 2D.</div>
+          </div>
+        </div>
+
+                <!-- Entry -->
+        <div class="cv-entry" onclick="window.open('https://www.linkedin.com/posts/-histeria-_its-pengarens-time-to-shine-and-you-cant-activity-7444742242059235328-EOZv','_blank')" style="display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; cursor:pointer;" onmouseover="this.style.background='#E8F000'" onmouseout="this.style.background=''">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">fév. 2026</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">Histeria! Studio · Brésil · projet Pengarena (Riot Games)</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Storyboardeuse · Blender</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Storyboard pour une vidéo promotionnelle commandée par Riot Games.</div>
+          </div>
+        </div>
+
+<!-- Entry -->
+        <div class="cv-entry" style="display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto; cursor:default;">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">juil. 2025 — présent</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">Harmony D. Studio · série 2D «<strong>Sleepy — 365 days</strong>»</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Cheffe storyboard · Storyboard Pro</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Supervision de l’équipe storyboard (quatre personnes).</div>
+          </div>
+        </div>
+
+        <div class="cv-entry" style="display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto; cursor:default;">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">fév. 2025 — août 2025</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">BIG Company · Lyon, France · projet série 3D (non annoncé)</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Storyboardeuse · Storyboard Pro</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Ton comique stylisé, rythme rapide, séquences d'action.</div>
+          </div>
+        </div>
+
+        <div class="cv-entry" onclick="window.open('https://www.youtube.com/watch?v=wYr79LX5t80','_blank')" style="cursor:pointer; display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto;" onmouseover="this.style.background='#E8F000'" onmouseout="this.style.background=''">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">sep. 2023 — mars 2024</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">Yarko Studio · Moscou, Russie · long-métrage «Docteur Dinosaure» (3D)</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Storyboardeuse · Storyboard Pro</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Séquences comiques, action et narration.</div>
+          </div>
+        </div>
+
+        <div class="cv-entry" style="display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto; cursor:default;">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">fév. 2024 — mai 2024</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">Soyuzmultfilm · Moscou, Russie · long-métrage «Malousha» (3D)</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Storyboardeuse · Storyboard Pro</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Séquences complexes (batailles, foules) dans un long-métrage 3D.</div>
+          </div>
+        </div>
+
+        <div class="cv-entry" style="display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto; cursor:default;">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">déc. 2023 — fév. 2024</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">BIMIBOO · Limassol, Chypre · série 3D préscolaire <em style="font-weight:400; font-size:0.8em;">(projet annulé)</em></div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Storyboardeuse & directrice animatique · Storyboard Pro</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Storyboard et animatique de 5 épisodes (6 min chacun).</div>
+          </div>
+        </div>
+
+        <div class="cv-entry" onclick="window.open('https://www.youtube.com/@TakeMyMuffin','_blank')" style="cursor:pointer; display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto;" onmouseover="this.style.background='#E8F000'" onmouseout="this.style.background=''">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">oct. 2023 — présent</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">Toonbox Studio · Moscou, Russie · série «Take My Muffin»</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Storyboardeuse · Adobe Animate, Sketchfab</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Storyboard saisons 1 & 2, comédie absurde, acting et dialogues.</div>
+          </div>
+        </div>
+
+        <div class="cv-entry" onclick="window.open('https://www.youtube.com/channel/UCpzqhHX6sgdqKQA-R9fyZCg','_blank')" style="cursor:pointer; display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto;" onmouseover="this.style.background='#E8F000'" onmouseout="this.style.background=''">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">août 2022 — mars 2024</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">Klakson Studio · Moscou, Russie · série «Hunch & Crunch»</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Directrice artistique épisodique · Adobe Animate</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Réalisation d'animatiques (~20 épisodes de 4,5 min), gags visuels, séquences musicales.</div>
+          </div>
+        </div>
+
+        <div class="cv-entry" onclick="window.open('https://www.youtube.com/watch?v=oyROIVu-wRM&list=PL1LmO_puzjbuhb9UEgpfTLueAzFNFugkT&index=5','_blank')" style="cursor:pointer; display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto;" onmouseover="this.style.background='#E8F000'" onmouseout="this.style.background=''">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">juil. 2023 — sep. 2023</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">DELAI Studio · Moscou, Russie · «Sanek et Boryan»</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Directrice animatique · Storyboard Pro (Toonboom)</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Storyboard et animatique de 3 épisodes (5 min chacun), style anime.</div>
+          </div>
+        </div>
+
+        <div class="cv-entry" onclick="window.open('https://www.youtube.com/watch?v=IErQPlb1KoQ','_blank')" style="cursor:pointer; display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto;" onmouseover="this.style.background='#E8F000'" onmouseout="this.style.background=''">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">mai 2021 — août 2022</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">Soyuzmultfilm · Moscou, Russie · série «Meowgic»</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Directrice artistique épisodique · Adobe Animate</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Réalisation de ~10 épisodes (6,5 min chacun), gags visuels, travail avec l'enregistrement des voix d'acteurs.</div>
+          </div>
+          </div>
+
+        <!-- Entry -->
+        <div class="cv-entry" style="cursor:default;">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">mai 2019 — sep. 2019</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">Chaîne 2×2 · Moscou, Russie · série «Dr. Psy»</div>
+            <div style="font-size:0.8rem; color:var(--ink-3); margin-bottom:6px; font-family:var(--sans);">Animatrice 2D · Adobe Animate</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Préparation des plans, animation des expressions et lipsync pour une série TV adultes.</div>
+          </div>
+        </div>
+        </div>
+          <div>
+            <!-- Formation -->
+        <div style="margin-bottom:32px;"><span style="font-family:var(--grot); font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-3); opacity:0.9;">Formation</span></div>
+
+        <div class="cv-entry" style="display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto; cursor:default;">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">2023</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">GOBELINS · Paris</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Cours «Storyboard to Animatic».</div>
+          </div>
+        </div>
+
+        <div class="cv-entry" style="display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto; cursor:default;">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">2020 — 2022</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">HSE Art and Design School · Moscou, Russie</div>
+            <div style="font-size:0.85rem; line-height:1.5;">BA Illustration et animation.</div>
+          </div>
+        </div>
+
+        <div class="cv-entry" style="display:grid; grid-template-columns:140px 1fr; gap:6px 16px; padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--rule); transition:background 0.12s; align-items:start; min-height:auto; cursor:default;">
+          <div style="font-family:var(--sans); font-size:0.72rem; font-weight:700; color:var(--ink-3); padding-top:3px;">2019 — 2020</div>
+          <div>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">École des Métiers du Cinéma d'Animation · Angoulême</div>
+            <div style="font-size:0.85rem; line-height:1.5;">Formation initiale en cinéma d'animation.</div>
+          </div>
+        </div>
+
+      </div>
+        </div>
+      </div></section>
+
+    <!-- ========== 03 BLOC 1 ========== -->
+    <section class="block" id="bloc1">
+
+      <!-- C1.1 -->
+      <div class="comp" id="c11">
+        <div class="comp-code">
+          <div class="comp-square"><div class="sq-num">C<em>1.1</em></div><div class="sq-label">COMP</div></div>
+        </div>
+        <div class="comp-main">
+          <h3>Pilotage <em>du projet</em></h3>
+          <div class="prose">
+            <p style="font-size:17px; line-height:1.65; color:var(--ink-2);">Pour illustrer les trois compétences du Bloc 1, j'ai choisi deux projets dans lesquels j'ai occupé des rôles distincts.</p>
+
+            <p style="font-size:17px; line-height:1.65; color:var(--ink-2); margin-top:14px"><strong>1. <strong><em>Ordalion</em></strong></strong> <em style="font-family:var(--mincho); font-style:italic; color:var(--ink-3);">(HSE Art &amp; Design School, Moscou, Russie, 2023–2024)</em> — court-métrage d'animation 3D sur lequel j'ai été invitée comme <strong>réalisatrice externe</strong> au sein d'une équipe de six étudiants. L'enjeu principal : établir un cadre de travail clair, définir les responsabilités par type de tâche et prioriser dans un calendrier serré avec une équipe aux compétences hétérogènes. Outils utilisés : <strong>Miro</strong> pour le pipeline et la répartition des rôles, <strong>Cerebro</strong> et <strong>Google Docs / Sheets</strong> pour le suivi shot par shot et les tâches périphériques.</p>
+          </div>
+
+          <div class="frames bleed">
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>Ordalion</b><span>Court-métrage 3D · 2024</span></div>
+              <div style="position:relative; width:100%; padding-bottom:56.25%; height:0; background:#000;">
+                <iframe src="https://player.vimeo.com/video/1192876256?title=0&byline=0&portrait=0" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+          <div class="frames bleed">
+            <div class="frame c-12" style="aspect-ratio: unset; overflow: visible; display: grid; grid-template-rows: auto auto auto;">
+              <div class="fr-top"><b>ORDALION</b><span>MIRO</span></div>
+              <div class="fr-body"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_000_126c8690080b.jpg"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Pipeline de la production</span></div></div>
+            </div>
+            <div class="frame c-12" style="aspect-ratio: 16 / 10">
+              <div class="fr-top"><b>ORDALION</b><span>MIRO</span></div>
+              <div class="fr-body"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_001_6673f81e65c4.png"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Carte VFX : Décomposition par catégories</span></div></div>
+            </div>
+            <div class="frame c-12 fit" style="aspect-ratio: 1530 / 2100; max-width: 75%; margin: 0 auto;">
+              <div class="fr-top"><b>ORDALION</b><span>CEREBRO</span></div>
+              <div class="fr-body"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_002_64073d7a4b02.jpg"></div>
+              <div class="fr-foot"><div class="cap">Répartition et suivi des tâches</div><div class="meta"><span>Cerebro — <strong><em>Ordalion</em></strong></span><em>2024</em></div></div>
+            </div>
+          </div>
+          <div class="prose" style="margin-bottom:24px;">
+            <p style="margin-top:32px;"><strong>2. <strong>Sleepy</strong></strong> <em style="font-family:var(--mincho); font-style:italic; color:var(--ink-3);">(Harmony D. Studio, 2025–présent)</em> — série d’animation 2D sur laquelle je suis <strong>lead storyboard artist</strong> depuis le début de la production. Je supervise une équipe de <strong>4 storyboardistes</strong> : attribution des épisodes, suivi de l'avancement, réception des animatiques et retours via <strong>Frame.io</strong>. Mon implication va au-delà du storyboard : j’ai eu une influence directe sur le style visuel et le style narratif de la série. L’outil central est <strong>Google Sheets</strong> — choix logique dans un contexte où les décisions sont prises par un petit nombre de personnes, mais où l’équipe d’exécution est large. La priorité est de répartir clairement le volume de travail et d’assurer une visibilité constante sur l’avancement.</p>
+          </div>
+          <div class="frames bleed">
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>SLEEPY</b><span>FRAME.IO · SUPERVISION STORYBOARD</span></div>
+              <img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_003_91865fc43b70.png">
+              <div style="padding:10px 12px;border-top:1px solid var(--ink);background:var(--paper);font-family:'Barlow',sans-serif;font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-3);">Retours sur animatique EP13 — composition, cadrage, acting · 2025</div>
+            </div>
+          </div>
+          <div class="frames bleed" style="margin-top:16px;">
+            
+            
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>SLEEPY</b><span>GOOGLE SHEETS</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#fff;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_004_c66d6463abdd.jpg"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Répartition et suivi des tâches (1/2)</span></div></div>
+            </div>
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; margin-top:16px;">
+              <div class="fr-top"><b>SLEEPY</b><span>GOOGLE SHEETS</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#fff;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_005_bc561678a1bb.jpg"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Répartition et suivi des tâches (2/2)</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C1.2 -->
+      <div class="comp" id="c12">
+        <div class="comp-code">
+          <div class="comp-square"><div class="sq-num">C<em>1.2</em></div><div class="sq-label">COMP</div></div>
+        </div>
+        <div class="comp-main">
+          <h3>Veille artistique<br><em>&amp; technologique</em></h3>
+          <div class="prose">
+            <p>La veille artistique sur <strong><em>Ordalion</em></strong> a été menée collectivement via un chat dédié, où chaque membre de l'équipe partageait des références visuelles accompagnées d'une analyse : ce qui fonctionnait, pourquoi, et comment l'adapter au projet. Le contexte imposait des contraintes fortes — équipe étudiante, compétences hétérogènes, délai d'un an — ce qui a orienté la veille vers des productions réalisables à échelle réduite.</p>
+            <p><strong>Jeux indépendants</strong> — <em>ABZU</em> (Giant Squid Studios) et <em>Sword of the Sea</em> (Giant Squid Studios) ont été étudiés pour leur approche de la simplification graphique dans des environnements sous-marins étendus : peu de polygones, mais une grande cohérence atmosphérique.</p>
+            <p><strong>Courts-métrages d'animation</strong> — <em>Hybrids</em> (MOPA), <em>Age of Sail</em> (John Kahrs / Google Spotlight Stories) et <em>Reverie</em> (Gobelins) ont servi de références narratives et stylistiques. Nous avons également visionné les courts-métrages de fin d'études réalisés les années précédentes à la HSE, afin d'évaluer ce qu'une équipe similaire pouvait accomplir en un an.</p>
+            <p><strong>Textures de personnages</strong> — l'épisode <em>Haute Herbe</em> (<em>Love, Death &amp; Robots</em>, Netflix / Blur Studio) a orienté le style des textures : une approche organique et sculptée.</p>
+          </div>
+          <div class="frames bleed" style="margin-top:24px;">
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>ABZU (Giant Squid Studios)</b><span>CAPTURE D'ÉCRAN — ORDALION</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#000;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_006_345beb4a474c.jpg"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>« Découverte d'ABZU — belle, épurée. La scène finale ressemble à notre film. »</span></div></div>
+            </div>
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>HYBRIDS (MOPA, 2017)</b><span>CAPTURE D'ÉCRAN — ORDALION</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#000;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_007_9c2b23795bf5.jpg"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>« Fusion organique / artificiel — en phase avec notre thème. »</span></div></div>
+            </div>
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>HAUTE HERBE (Love, Death &amp; Robots)</b><span>CAPTURE D'ÉCRAN — ORDALION</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#000;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_008_980ef9124c8f.jpg"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>« Pour les textures — moins poli, plus sculptural. »</span></div></div>
+            </div>
+            <div class="frame c-12">
+              <div class="fr-top"><b>ORDALION</b><span>MIRO · ASSETS &amp; TUTORIELS</span></div>
+              <div class="fr-body"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_009_fffddfe2b434.png"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Sélection de tutoriels et assets par catégorie</span></div></div>
+            </div>
+          </div>
+        
+      
+          <div class="prose" style="margin: 36px 0 24px; padding-top: 28px; border-top: 1px solid var(--rule-2);">
+            <p><strong>Sleepy</strong> est une série destinée aux formats courts — TikTok, YouTube Shorts — avec des épisodes de quelques minutes. Cette contrainte implique une production rapide et un style graphique <strong>soigné mais économique à exécuter</strong>. La veille s'est orientée vers des séries au style affirmé et au rythme visuel nerveux.</p>
+            <p>La référence centrale est <em style="font-family:var(--mincho); font-style:italic; color:var(--ink-3); font-size:1.05em;">Aggretsuko</em> (Netflix / Fanworks) — retenue pour deux raisons&nbsp;: la thématique — la vie professionnelle vue avec humour et lucidité — et l'esthétique — un style graphique fort, lisible, économique à produire.</p>
+            <p>En complément&nbsp;: <em style="font-family:var(--mincho); font-style:italic; color:var(--ink-3); font-size:1.05em;">The Amazing World of Gumball</em> (Cartoon Network), <em style="font-family:var(--mincho); font-style:italic; color:var(--ink-3); font-size:1.05em;">Pucca</em> (JETIX / Glénat), <em style="font-family:var(--mincho); font-style:italic; color:var(--ink-3); font-size:1.05em;">Yín Yáng Yo!</em> (Cartoon Network) — étudiés pour leur économie graphique — et <em style="font-family:var(--mincho); font-style:italic; color:var(--ink-3); font-size:1.05em;">Odd Taxi</em> (OLM / P.I.C.S.) pour sa narration resserrée et son esthétique singulière.</p>
+          </div>
+          <div class="frames bleed" style="margin-top:24px;">
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>VEILLE RÉFÉRENCES VISUELLES</b><span>SLEEPY</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#000;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_010_43106c77e096.jpg"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Références stylistiques — Odd Taxi, Aggretsuko, Gumball, Pucca</span></div></div>
+            </div>
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>EXTRAITS STORYBOARD</b><span>SLEEPY</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#000;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_011_c173b9024c2f.jpg"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Extrait storyboard / animatique — mise en scène</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C1.3 -->
+      <div class="comp" id="c13">
+        <div class="comp-code">
+          <div class="comp-square"><div class="sq-num">C<em>1.3</em></div><div class="sq-label">COMP</div></div>
+        </div>
+        <div class="comp-main">
+          <h3>Développement<br><em>visuel</em></h3>
+          <div class="prose">
+            <p>Sur <strong><em>Ordalion</em></strong>, j'ai participé activement à la définition de l'univers visuel dès les premières phases : réalisation de <strong>moodboards</strong> (atmosphère, palettes, références stylistiques) et <strong>drawovers</strong> sur les concepts de l'équipe, pour orienter et valider les choix graphiques.</p>
+          </div>
+
+          <div class="frames bleed">
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>ORDALION</b><span>MOODBOARD</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#000;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_012_2c03e45a5261.gif" alt="Miro board Ordalion">></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Références par séquence — structure narrative · 2023</span></div></div>
+            </div>
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>ORDALION</b><span>MIRO · MOCK-UP ANIMATIQUE</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#000;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_013_d1334c93bcd8.png"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Références par séquence — structure narrative · 2023</span></div></div>
+            </div>
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>ORDALION</b><span>MIRO · RÉFÉRENCES PAR MEMBRE</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#000;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_014_36a03c9dc1ac.png">></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Références visuelles par membre de l'équipe · 2023</span></div></div>
+            </div>
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>ORDALION</b><span>DÉCOR — CENTRE DE COMMANDE</span></div>
+              <div style="position:relative; user-select:none; cursor:ew-resize;" id="s1">
+                <img style="display:block;width:100%;height:auto;" src="images/img_015_8701684c81b0.jpg" alt="Drawover">
+                <div style="position:absolute;top:0;left:0;width:50%;height:100%;overflow:hidden;border-right:2px solid #E8F000;" id="aw1"><img style="display:block;height:auto;position:absolute;top:0;left:0;" id="ai1" src="images/img_016_0c56b9882ee0.jpg" alt="Original"></div>
+                <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:10;" id="h1"><div style="width:2px;height:100%;background:#E8F000;position:absolute;"></div><div style="width:36px;height:36px;background:#111;border:2px solid #E8F000;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:11;"><span style="color:#E8F000;font-size:12px;letter-spacing:-3px;font-weight:700;">◀▶</span></div></div>
+                <div style="position:absolute;bottom:10px;left:10px;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;padding:3px 7px;background:rgba(0,0,0,0.75);color:#F5F2EC;pointer-events:none;">Original</div>
+                <div style="position:absolute;bottom:10px;right:10px;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;padding:3px 7px;background:rgba(0,0,0,0.75);color:#F5F2EC;pointer-events:none;">Drawover</div>
+              </div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Orientation palette &amp; ambiance</span></div></div>
+            </div>
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>ORDALION</b><span>DÉCOR — DÉCOR SOUS-MARIN</span></div>
+              <div style="position:relative; user-select:none; cursor:ew-resize;" id="s2">
+                <img style="display:block;width:100%;height:auto;" src="images/img_017_513855c0aadb.jpg" alt="Drawover">
+                <div style="position:absolute;top:0;left:0;width:50%;height:100%;overflow:hidden;border-right:2px solid #E8F000;" id="aw2"><img style="display:block;height:auto;position:absolute;top:0;left:0;" id="ai2" src="images/img_018_3e1bb81df86d.jpg" alt="Original"></div>
+                <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:10;" id="h2"><div style="width:2px;height:100%;background:#E8F000;position:absolute;"></div><div style="width:36px;height:36px;background:#111;border:2px solid #E8F000;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:11;"><span style="color:#E8F000;font-size:12px;letter-spacing:-3px;font-weight:700;">◀▶</span></div></div>
+                <div style="position:absolute;bottom:10px;left:10px;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;padding:3px 7px;background:rgba(0,0,0,0.75);color:#F5F2EC;pointer-events:none;">Original</div>
+                <div style="position:absolute;bottom:10px;right:10px;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;padding:3px 7px;background:rgba(0,0,0,0.75);color:#F5F2EC;pointer-events:none;">Drawover</div>
+              </div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Orientation palette &amp; ambiance</span></div></div>
+            </div>
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>ORDALION</b><span>VALIDATION 3D · RETOURS SUR MODÉLISATION</span></div>
+              <div style="display:grid; grid-template-columns:2fr 1fr; gap:2px; background:var(--ink);">
+                <img style="display:block;width:100%;height:100%;object-fit:cover;" src="images/img_019_79c3b117ab4c.jpg">
+                <div style="display:grid; grid-template-rows:1fr 1fr; gap:2px;">
+                  <img style="display:block;width:100%;height:100%;object-fit:cover;" src="images/img_020_dd49fc076487.jpg">
+                  <img style="display:block;width:100%;height:100%;object-fit:cover;" src="images/img_021_8b5edc44618c.jpg">
+                </div>
+              </div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Retours sur la modélisation</span></div></div>
+            </div>
+            <div class="frame c-12" style="display:block; aspect-ratio:unset; overflow:visible;">
+              <div class="fr-top"><b>ORDALION</b><span>ESQUISSES DE MISE EN SCÈNE</span></div>
+              <div class="fr-body" style="position:static;height:auto;display:block;background:#000;"><img style="position:static!important;width:100%!important;height:auto!important;display:block!important;inset:unset!important;" src="images/img_022_d2c898f2e051.jpg"></div>
+              <div class="fr-foot"><div class="cap"></div><div class="meta"><span>Esquisses colorées pour à l'équipe — références de mise en scène</span></div></div>
+            </div>
+          </div>
+
+          <p style="margin-top:32px;">Sur <strong>Sleepy</strong>, impliquée dès la phase de définition : <strong>décors N&amp;B</strong> comme référence visuelle pour l'équipe, sélection des références musicales, définition du ton général. Mes animatiques ont servi de base directe à la construction des décors finaux de la production.</p>
+            <p>Réalisation de l'<strong>opening de <strong>Sleepy</strong></strong> — qui a posé les bases visuelles et rythmiques de l'ensemble de la série.</p>
+            <p>Les éléments de développement visuel réalisés pour <strong>Sleepy</strong> — model sheets de personnages, layouts de décors, animatique de l'opening — seront présentés dans le Bloc 2, dans le cadre des compétences C2.2 et C2.5 auxquelles ils se rattachent directement.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 BLOC 2 ========== -->
+    <section class="block" id="bloc2">
+
+      
+    </section>
+
+    <!-- ========== 05 BLOC 3 ========== -->
+    <section class="block" id="bloc3">
+
+      
+    </section>
+
+    <!-- ========== 06 BLOC 4 ========== -->
+    <section class="block" id="bloc4">
+
+      
+
+      
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const links = document.querySelectorAll('#toc a');
+  const sections = [...document.querySelectorAll('main section.block')];
+  function onScroll(){
+    const y = window.scrollY + 120;
+    let cur = sections[0].id;
+    for(const s of sections){ if(s.offsetTop <= y) cur = s.id; }
+    links.forEach(a => a.classList.toggle('active', a.dataset.target === cur));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  links.forEach(a => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if(el){ e.preventDefault(); window.scrollTo({top: el.offsetTop - 4, behavior:'smooth'}); }
+  }));
+  function tick(){
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2,'0');
+    const mm = String(d.getMinutes()).padStart(2,'0');
+    const el = document.getElementById('clock');
+    if(el) el.textContent = hh + ':' + mm;
+  }
+  tick(); setInterval(tick, 30_000);
+</script>
+
+
+
+
+<script>
+(function(){
+  function initSlider(cId,awId,aiId,hId){
+    const c=document.getElementById(cId),aw=document.getElementById(awId),
+          ai=document.getElementById(aiId),h=document.getElementById(hId);
+    if(!c||!aw||!ai||!h)return;
+    let drag=false;
+    function setPos(pct){pct=Math.max(0,Math.min(100,pct));aw.style.width=pct+'%';h.style.left=pct+'%';ai.style.width=c.offsetWidth+'px';}
+    function getPos(e){const r=c.getBoundingClientRect();const x=e.touches?e.touches[0].clientX:e.clientX;return((x-r.left)/r.width)*100;}
+    c.addEventListener('mousedown',e=>{drag=true;setPos(getPos(e));e.preventDefault();});
+    c.addEventListener('touchstart',e=>{drag=true;setPos(getPos(e));},{passive:true});
+    window.addEventListener('mousemove',e=>{if(drag)setPos(getPos(e));});
+    window.addEventListener('touchmove',e=>{if(drag)setPos(getPos(e));},{passive:true});
+    window.addEventListener('mouseup',()=>drag=false);
+    window.addEventListener('touchend',()=>drag=false);
+    function init(){ai.style.width=c.offsetWidth+'px';setPos(50);}
+    if(document.readyState==='complete')init();else window.addEventListener('load',init);
+    window.addEventListener('resize',()=>{ai.style.width=c.offsetWidth+'px';});
+  }
+  initSlider('s1','aw1','ai1','h1');
+  initSlider('s2','aw2','ai2','h2');
+})();
+</script>
+</body></html>
